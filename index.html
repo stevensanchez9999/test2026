@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plataforma Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-a: #fff5f7;
+      --bg-b: #ffe0e9;
+      --rose: #ff4f7b;
+      --rose-2: #f7255d;
+      --deep: #7f1734;
+      --soft: #fff;
+      --stroke: rgba(255, 79, 123, 0.24);
+      --shadow: 0 18px 45px rgba(127, 23, 52, 0.2);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: 'Quicksand', sans-serif;
+      color: #4e1021;
+      background: linear-gradient(140deg, #f4f7fb, #e8edf6);
+    }
+
+    body.love-mode {
+      background:
+        radial-gradient(circle at 15% 15%, #ffe8ef 0%, transparent 34%),
+        radial-gradient(circle at 85% 8%, #ffd2e1 0%, transparent 30%),
+        linear-gradient(125deg, var(--bg-a), var(--bg-b));
+    }
+
+    .hidden { display: none !important; }
+
+    .trap-screen {
+      position: relative;
+      z-index: 6;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: clamp(16px, 3vw, 30px);
+      background:
+        radial-gradient(circle at 12% 10%, #ffffff 0%, transparent 28%),
+        radial-gradient(circle at 90% 0%, #eaf2ff 0%, transparent 32%);
+    }
+
+    .trap-card {
+      width: min(980px, 95vw);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #dbe3f2;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(40, 58, 92, 0.15);
+      overflow: hidden;
+      animation: fadeUp .55s ease both;
+    }
+
+    .trap-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid #e3eaf7;
+      background: #f8fbff;
+    }
+
+    .trap-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: #1f3558;
+    }
+
+    .dot-mini {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #3f72ff;
+      box-shadow: 14px 0 0 #60a5fa, 28px 0 0 #93c5fd;
+    }
+
+    .trap-status {
+      font-size: .86rem;
+      font-weight: 700;
+      color: #4f6a95;
+      background: #ecf2ff;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .trap-main {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: clamp(14px, 2.2vw, 20px);
+      padding: clamp(16px, 3vw, 26px);
+    }
+
+    .study-box {
+      border: 1px solid #dde6f6;
+      border-radius: 16px;
+      padding: clamp(14px, 2.5vw, 20px);
+      background: #fcfdff;
+    }
+
+    .study-box h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+      color: #1f3356;
+    }
+
+    .study-box p {
+      margin: 0 0 14px;
+      color: #4c5f82;
+      font-weight: 600;
+    }
+
+    .study-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .chip-btn {
+      border-radius: 12px;
+      border: 1px solid #cad8f4;
+      background: #eef4ff;
+      color: #224072;
+      padding: 10px 12px;
+      text-align: left;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quick-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .quick-card {
+      border: 1px solid #dbe7ff;
+      border-radius: 14px;
+      padding: 12px;
+      background: #f4f8ff;
+    }
+
+    .quick-card h3 {
+      margin: 0 0 4px;
+      color: #203963;
+      font-size: 1rem;
+    }
+
+    .quick-card p {
+      margin: 0;
+      color: #50658d;
+      font-size: .92rem;
+      font-weight: 600;
+    }
+
+    .trap-enter {
+      margin-top: 14px;
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 700;
+      background: linear-gradient(140deg, #3d6fff, #5688ff);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .love-storm {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .heart {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: rgba(255, 79, 123, 0.74);
+      transform: rotate(45deg);
+      border-radius: 2px;
+      animation: float 9s linear forwards;
+      filter: drop-shadow(0 4px 8px rgba(255, 79, 123, 0.3));
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .heart::before { left: -8px; }
+    .heart::after { top: -8px; }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(45deg) scale(0.6); opacity: 0; }
+      12% { opacity: 1; }
+      100% { transform: translateY(-125vh) rotate(45deg) scale(1.15); opacity: 0; }
+    }
+
+    .app {
+      position: relative;
+      z-index: 3;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: clamp(14px, 3.5vw, 24px);
+    }
+
+    .deck-wrap {
+      width: min(950px, 95vw);
+      display: grid;
+      gap: 16px;
+      justify-items: center;
+    }
+
+    .title {
+      margin: 0;
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.1rem, 6vw, 4.2rem);
+      color: var(--deep);
+      text-align: center;
+      animation: fadeUp .8s ease both;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-weight: 700;
+      color: #8b1d3e;
+      text-align: center;
+      animation: fadeUp .95s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .deck {
+      width: min(700px, 94vw);
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--stroke);
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(7px);
+      touch-action: pan-y;
+    }
+
+    .track {
+      display: flex;
+      transition: transform .55s cubic-bezier(.22,.61,.36,1);
+      will-change: transform;
+    }
+
+    .card {
+      min-width: 100%;
+      padding: clamp(22px, 4vw, 34px);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      gap: 14px;
+      min-height: clamp(340px, 56vh, 480px);
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: clamp(1.5rem, 4.6vw, 2.4rem);
+      color: #a0153f;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: clamp(1rem, 2.7vw, 1.2rem);
+      max-width: 34ch;
+      font-weight: 600;
+      color: #652034;
+    }
+
+    .typing {
+      min-height: 2.2em;
+      font-weight: 700;
+      color: #d81b60;
+      font-size: clamp(1.05rem, 3vw, 1.3rem);
+    }
+
+    .cursor { animation: blink .8s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .nav {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 1.15s ease both;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    button:hover { transform: translateY(-2px); }
+    button:active { transform: translateY(1px); }
+
+    .btn-main {
+      background: linear-gradient(135deg, var(--rose), var(--rose-2));
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(247, 37, 93, 0.32);
+    }
+
+    .btn-soft {
+      background: #ffe6ee;
+      color: #8a1f3e;
+      border: 2px solid #ffb2c9;
+    }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f7b1c6;
+      transition: .25s ease;
+    }
+
+    .dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: #ef476f;
+    }
+
+    .credit {
+      position: fixed;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 7;
+      font-size: .78rem;
+      letter-spacing: .2px;
+      color: rgba(106, 29, 52, 0.78);
+      background: rgba(255, 255, 255, 0.38);
+      border: 1px solid rgba(255, 79, 123, 0.2);
+      border-radius: 999px;
+      padding: 4px 10px;
+      backdrop-filter: blur(4px);
+      white-space: nowrap;
+    }
+
+    .question-wrap {
+      display: grid;
+      gap: 12px;
+      justify-items: center;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      min-height: 46px;
+    }
+
+    .no-msg {
+      min-height: 1.4em;
+      font-weight: 700;
+      color: #aa1948;
+    }
+
+    .final {
+      display: none;
+      gap: 10px;
+      animation: zoomIn .6s ease both;
+    }
+
+    @keyframes zoomIn {
+      from { opacity: 0; transform: scale(.84) translateY(15px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .final h3 {
+      margin: 0;
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2rem, 5.2vw, 3.2rem);
+      color: #c9184a;
+    }
+
+    .final p {
+      margin: 0;
+      font-size: clamp(1rem, 2.8vw, 1.2rem);
+      color: #6a1d34;
+      font-weight: 700;
+    }
+
+    .phrase {
+      min-height: 2em;
+      color: #bb1f58;
+      font-weight: 700;
+      animation: pulse 2.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { text-shadow: 0 0 0 rgba(187, 31, 88, 0); }
+      50% { text-shadow: 0 0 18px rgba(187, 31, 88, .22); }
+    }
+
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      overflow: hidden;
+    }
+
+    .spark {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff8fab;
+      animation: burst .9s ease forwards;
+    }
+
+    @keyframes burst {
+      from { transform: translate(0,0) scale(.6); opacity: 1; }
+      to { transform: translate(var(--x), var(--y)) scale(1.4); opacity: 0; }
+    }
+
+    @media (max-width: 560px) {
+      .trap-main { grid-template-columns: 1fr; }
+      .trap-top { padding: 11px 12px; }
+      .study-grid { grid-template-columns: 1fr; }
+      .deck { border-radius: 22px; }
+      .card { min-height: clamp(320px, 54vh, 460px); }
+      button { padding: 10px 16px; }
+      .title { line-height: 1.04; }
+      .subtitle { font-size: .95rem; max-width: 92%; }
+      .nav { gap: 8px; }
+      .btn-main, .btn-soft { font-size: .93rem; }
+      .credit { font-size: .7rem; bottom: 6px; padding: 4px 9px; }
+    }
+
+    @media (max-width: 390px) {
+      .card { padding: 18px 14px; min-height: 66vh; }
+      .nav { width: 100%; }
+      .nav button { flex: 1; min-width: 0; }
+      .dots { width: 100%; justify-content: center; order: 3; }
+    }
+  </style>
+</head>
+<body>
+  <section class="trap-screen" id="trapScreen">
+    <div class="trap-card">
+      <div class="trap-top">
+        <div class="trap-brand">
+          <span class="dot-mini"></span>
+          reto.domino
+        </div>
+        <span class="trap-status">Modo medicina</span>
+      </div>
+      <div class="trap-main">
+        <div class="study-box">
+          <h2>Plataforma Test</h2>
+          <p>Accede a simulacros clínicos, módulos médicos y resumen semanal.</p>
+          <div class="study-grid">
+            <button class="chip-btn" data-enter-love>Anatomía</button>
+            <button class="chip-btn" data-enter-love>Fisiología</button>
+            <button class="chip-btn" data-enter-love>Farmacología</button>
+            <button class="chip-btn" data-enter-love>Caso clínico</button>
+          </div>
+          <button class="trap-enter" data-enter-love>Entrar a Plataforma Test</button>
+        </div>
+        <div class="quick-actions">
+          <article class="quick-card">
+            <h3>Guardias pendientes</h3>
+            <p>2 casos clínicos por revisar hoy.</p>
+          </article>
+          <article class="quick-card">
+            <h3>Recordatorios</h3>
+            <p>Simulacro de triage a las 6:00 pm.</p>
+          </article>
+          <article class="quick-card">
+            <h3>Progreso de rotación</h3>
+            <p>Has completado 78% de práctica médica.</p>
+          </article>
+          <button class="trap-enter" data-enter-love>Abrir módulo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="hearts hidden" id="hearts"></div>
+  <div class="love-storm hidden" id="loveStorm"></div>
+  <div class="sparkles hidden" id="sparkles"></div>
+
+  <main class="app hidden" id="loveApp">
+    <section class="deck-wrap">
+      <h1 class="title">Una pregunta muy especial</h1>
+      <p class="subtitle">Desliza las tarjetas y llega al final 💗</p>
+
+      <div class="deck" id="deck">
+        <div class="track" id="track">
+          <article class="card">
+            <h2>Hola, mi amor</h2>
+            <p class="typing" id="typing"></p>
+            <p>Este pequeño detalle es solo para recordarte cuánto significas para mí.</p>
+          </article>
+
+          <article class="card">
+            <h2>Cuando estás conmigo...</h2>
+            <p>Todo es más bonito, más tranquilo y más feliz.</p>
+            <p>Tu sonrisa es mi lugar favorito.</p>
+          </article>
+
+          <article class="card">
+            <h2>Y ahora sí...</h2>
+            <p>Desliza una vez más, tengo algo importante que preguntarte.</p>
+            <p>Estoy nervioso, pero también ilusionado 💓</p>
+          </article>
+
+          <article class="card">
+            <div class="question-wrap" id="questionWrap">
+              <h2>¿Quieres ser mi Valentín?</h2>
+              <div class="actions" id="actions">
+                <button class="btn-main" id="yesBtn">Sí, quiero</button>
+                <button class="btn-soft" id="noBtn">No</button>
+              </div>
+              <div class="no-msg" id="noMsg"></div>
+            </div>
+
+            <div class="final" id="finalBlock">
+              <h3>Siempre seré tu Valentín 💞</h3>
+              <p>Gracias por quererme. Prometo amarte, cuidarte y elegirte cada día.</p>
+              <p class="phrase" id="phrase"></p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="nav">
+        <button class="btn-soft" id="prevBtn">← Anterior</button>
+        <div class="dots" id="dots"></div>
+        <button class="btn-main" id="nextBtn">Siguiente →</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="credit hidden" id="credit">Hecho por Martin para Jeni</div>
+
+  <script>
+    const trapScreen = document.getElementById('trapScreen');
+    const loveApp = document.getElementById('loveApp');
+    const credit = document.getElementById('credit');
+    const hearts = document.getElementById('hearts');
+    const loveStorm = document.getElementById('loveStorm');
+    const sparkles = document.getElementById('sparkles');
+    const deck = document.getElementById('deck');
+    const track = document.getElementById('track');
+    const cards = [...document.querySelectorAll('.card')];
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const dots = document.getElementById('dots');
+    const typing = document.getElementById('typing');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const noMsg = document.getElementById('noMsg');
+    const finalBlock = document.getElementById('finalBlock');
+    const questionWrap = document.getElementById('questionWrap');
+    const phrase = document.getElementById('phrase');
+
+    const typingText = 'Desde hace tiempo quería preguntarte algo muy lindo...';
+    const noLines = [
+      '¿Segura? 🥺',
+      'Piénsalo otra vez por favor 💭',
+      'Mi corazón insiste en que sí 💘',
+      'Te prometo muchos abrazos y besitos 😚'
+    ];
+
+    const phrases = [
+      'Eres mi persona favorita en este mundo.',
+      'Contigo todo tiene más sentido.',
+      'Tu amor es mi lugar seguro.',
+      'Me haces feliz de una forma única.',
+      'Te elijo hoy, mañana y siempre.'
+    ];
+
+    let index = 0;
+    let typingIndex = 0;
+    let noScale = 1;
+    let noClicks = 0;
+    let loveStormTimer = null;
+    let bgHeartsTimer = null;
+    let didEnterLove = false;
+
+    function enterLoveMode() {
+      if (didEnterLove) return;
+      didEnterLove = true;
+      document.title = 'Tarjetas de Amor';
+      document.body.classList.add('love-mode');
+      trapScreen.classList.add('hidden');
+      loveApp.classList.remove('hidden');
+      hearts.classList.remove('hidden');
+      loveStorm.classList.remove('hidden');
+      sparkles.classList.remove('hidden');
+      credit.classList.remove('hidden');
+      bgHeartsTimer = setInterval(spawnHeart, 430);
+      typeWriter();
+      updateCarousel();
+    }
+
+    function spawnHeart() {
+      const h = document.createElement('span');
+      h.className = 'heart';
+      h.style.left = `${Math.random() * 100}%`;
+      h.style.bottom = '-24px';
+      h.style.animationDuration = `${Math.random() * 4 + 6}s`;
+      h.style.opacity = Math.random() * 0.6 + 0.25;
+      hearts.appendChild(h);
+      setTimeout(() => h.remove(), 10500);
+    }
+
+    function spawnStormHeart() {
+      const h = document.createElement('span');
+      h.className = 'heart';
+      h.style.left = `${Math.random() * 100}%`;
+      h.style.top = `${Math.random() * 100}%`;
+      h.style.bottom = 'auto';
+      h.style.opacity = Math.random() * 0.5 + 0.5;
+      h.style.animationDuration = `${Math.random() * 2 + 2.2}s`;
+      h.style.transform = `rotate(45deg) scale(${Math.random() * 1 + 0.7})`;
+      loveStorm.appendChild(h);
+      setTimeout(() => h.remove(), 3300);
+    }
+
+    function startLoveStorm() {
+      if (loveStormTimer) return;
+      for (let i = 0; i < 80; i++) setTimeout(spawnStormHeart, i * 35);
+      loveStormTimer = setInterval(() => {
+        for (let i = 0; i < 9; i++) spawnStormHeart();
+      }, 140);
+      setTimeout(() => {
+        clearInterval(loveStormTimer);
+        loveStormTimer = null;
+      }, 7800);
+    }
+
+    function spawnSparkles(x, y) {
+      for (let i = 0; i < 22; i++) {
+        const s = document.createElement('span');
+        s.className = 'spark';
+        s.style.left = `${x}px`;
+        s.style.top = `${y}px`;
+        s.style.setProperty('--x', `${(Math.random() - .5) * 240}px`);
+        s.style.setProperty('--y', `${(Math.random() - .5) * 240}px`);
+        sparkles.appendChild(s);
+        setTimeout(() => s.remove(), 900);
+      }
+    }
+
+    function typeWriter() {
+      if (typingIndex <= typingText.length) {
+        typing.innerHTML = `${typingText.slice(0, typingIndex)}<span class="cursor">|</span>`;
+        typingIndex++;
+        setTimeout(typeWriter, 52);
+      }
+    }
+
+    function renderDots() {
+      dots.innerHTML = '';
+      cards.forEach((_, i) => {
+        const d = document.createElement('span');
+        d.className = `dot ${i === index ? 'active' : ''}`;
+        dots.appendChild(d);
+      });
+    }
+
+    function updateCarousel() {
+      track.style.transform = `translateX(-${index * 100}%)`;
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === cards.length - 1;
+      prevBtn.style.opacity = index === 0 ? .5 : 1;
+      nextBtn.style.opacity = index === cards.length - 1 ? .5 : 1;
+      renderDots();
+    }
+
+    function goTo(i) {
+      index = Math.max(0, Math.min(cards.length - 1, i));
+      updateCarousel();
+    }
+
+    prevBtn.addEventListener('click', () => goTo(index - 1));
+    nextBtn.addEventListener('click', () => goTo(index + 1));
+
+    let startX = 0;
+    let isDown = false;
+
+    function startDrag(clientX) {
+      isDown = true;
+      startX = clientX;
+    }
+
+    function endDrag(clientX) {
+      if (!isDown) return;
+      const delta = clientX - startX;
+      isDown = false;
+      if (Math.abs(delta) < 45) return;
+      if (delta < 0) goTo(index + 1);
+      else goTo(index - 1);
+    }
+
+    deck.addEventListener('touchstart', (e) => startDrag(e.touches[0].clientX), { passive: true });
+    deck.addEventListener('touchend', (e) => endDrag(e.changedTouches[0].clientX), { passive: true });
+    deck.addEventListener('mousedown', (e) => startDrag(e.clientX));
+    window.addEventListener('mouseup', (e) => endDrag(e.clientX));
+
+    noBtn.addEventListener('click', () => {
+      noClicks++;
+      noScale = Math.max(0.3, noScale - 0.14);
+      noBtn.style.transform = `scale(${noScale})`;
+      yesBtn.style.transform = `scale(${Math.min(1.5, 1 + noClicks * 0.1)})`;
+      noMsg.textContent = noLines[Math.min(noClicks - 1, noLines.length - 1)];
+      if (noClicks >= 5) {
+        noBtn.style.display = 'none';
+        noMsg.textContent = 'El botón No se rindió... solo queda decir Sí 💖';
+      }
+    });
+
+    yesBtn.addEventListener('click', (e) => {
+      const r = e.target.getBoundingClientRect();
+      spawnSparkles(r.left + r.width / 2, r.top + r.height / 2);
+      startLoveStorm();
+      questionWrap.style.display = 'none';
+      finalBlock.style.display = 'grid';
+
+      let i = 0;
+      phrase.textContent = phrases[0];
+      setInterval(() => {
+        i = (i + 1) % phrases.length;
+        phrase.style.opacity = 0;
+        setTimeout(() => {
+          phrase.textContent = phrases[i];
+          phrase.style.opacity = 1;
+        }, 190);
+      }, 2200);
+
+      for (let k = 0; k < 45; k++) {
+        setTimeout(spawnHeart, k * 70);
+      }
+    });
+
+    document.querySelectorAll('[data-enter-love]').forEach((btn) => {
+      btn.addEventListener('click', enterLoveMode);
+    });
+  </script>
+</body>
+</html>
